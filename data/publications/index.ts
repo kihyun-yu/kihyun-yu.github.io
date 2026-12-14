@@ -18,6 +18,7 @@ export const publications: Publication[] = bibtexParse
   .toJSON(bibtex)
   .map(({ citationKey, entryType, entryTags }) => ({
     ...entryTags,
+    title: entryTags.title?.replace(/{|}/g, ''),
     citationKey,
     entryType,
   }));

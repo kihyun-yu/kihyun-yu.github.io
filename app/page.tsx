@@ -1,5 +1,4 @@
 import AboutSection from '@/components/AboutSection';
-import { PublicationTitle } from '@/components/Publications';
 import SelectedPublicationsSection from '@/components/SelectedPublicationsSection';
 import { academicServicesList } from '@/data/home/academic-services';
 import { educationList } from '@/data/home/education';
@@ -120,8 +119,7 @@ export default function Page() {
           <ul className='list-disc pl-5 space-y-1 text-sm text-neutral-700 dark:text-neutral-300'>
             {presentations.map(({ conference, format, paper }) => (
               <li key={paper.citationKey} className='text-pretty'>
-                {conference} {paper.year} ({format}),{' '}
-                <PublicationTitle paper={paper} />
+                {conference} {paper.year} ({format}), {paper.title}
               </li>
             ))}
           </ul>

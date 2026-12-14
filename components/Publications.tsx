@@ -20,15 +20,13 @@ function authorProcess(authorsStr: string, personalInfoName: string, equalContri
   return boldedAuthors.join(', ');
 }
 
-export function PublicationTitle({ paper }: { paper: Publication }) {
-  const title = paper.title?.replace(/{|}/g, '');
-
+function PublicationTitle({ paper }: { paper: Publication }) {
   return paper.url ? (
     <a href={paper.url} target='_blank' rel='noopener noreferrer' className='underline'>
-      {title}
+      {paper.title}
     </a>
   ) : (
-    title
+    paper.title
   );
 }
 

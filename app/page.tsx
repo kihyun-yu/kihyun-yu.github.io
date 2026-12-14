@@ -1,12 +1,13 @@
 import AboutSection from '@/components/AboutSection';
+import { PublicationTitle } from '@/components/Publications';
 import SelectedPublicationsSection from '@/components/SelectedPublicationsSection';
 import { academicServicesList } from '@/data/home/academic-services';
 import { educationList } from '@/data/home/education';
 import { experienceList } from '@/data/home/experience';
 import { honorsList } from '@/data/home/honors';
+import { presentations } from '@/data/home/presentations';
 import { teachingExperienceList } from '@/data/home/teaching';
 import type { DetailItem } from '@/data/home/types';
-import bibtex from '@/data/publications/Publications.bib';
 import { homepageSection } from '@/data/website.config';
 
 function DetailRow({ detail }: { detail: DetailItem }) {
@@ -67,7 +68,7 @@ function InlineMarkdownLink({ text }: { text: string }) {
 
 export default function Page() {
   return (
-    <main className='md:w-[52rem] m-auto px-8 mt-32 mb-20 flex flex-col divide-y divide-neutral-200 dark:divide-neutral-700 [&>*]:py-8 [&>*:first-child]:pt-0'>
+    <main className='max-w-[52rem] m-auto px-8 mt-32 mb-20 flex flex-col divide-y divide-neutral-200 dark:divide-neutral-700 [&>*]:py-8 [&>*:first-child]:pt-0'>
       {homepageSection.AboutSection && <AboutSection />}
       {homepageSection.EducationSection && (
         <section className='flex flex-col gap-3'>
@@ -99,7 +100,7 @@ export default function Page() {
         </section>
       )}
       {homepageSection.SelectedPublicationsSection && (
-        <SelectedPublicationsSection bibtex={bibtex} />
+        <SelectedPublicationsSection />
       )}
       {homepageSection.AcademicServicesSection && (
         <section className='flex flex-col gap-3'>
@@ -108,6 +109,19 @@ export default function Page() {
             {academicServicesList.map((item) => (
               <li key={item}>
                 <InlineMarkdownLink text={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {homepageSection.PresentationSection && presentations.length > 0 && (
+        <section id='presentation' className='flex flex-col gap-3 scroll-mt-24'>
+          <h1 className='text-xl font-semibold'>Presentations</h1>
+          <ul className='list-disc pl-5 space-y-1 text-sm text-neutral-700 dark:text-neutral-300'>
+            {presentations.map(({ conference, format, paper }) => (
+              <li key={paper.citationKey} className='text-pretty'>
+                {conference} {paper.year} ({format}),{' '}
+                <PublicationTitle paper={paper} />
               </li>
             ))}
           </ul>

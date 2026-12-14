@@ -32,6 +32,7 @@ export interface HomepageSection {
   HonorsSection?: boolean;
   ExperienceSection?: boolean;
   SelectedPublicationsSection?: boolean;
+  PresentationSection?: boolean;
   NotesSection?: boolean;
 }
 
@@ -79,6 +80,7 @@ export const homepageSection: HomepageSection = {
   HonorsSection: true,
   ExperienceSection: true,
   SelectedPublicationsSection: true,
+  PresentationSection: true,
   NotesSection: true,
 };
 

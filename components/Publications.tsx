@@ -1,4 +1,4 @@
-import bibtexParse from 'bibtex-parse-js';
+import { publications, type Publication } from '@/data/publications';
 import { personalInfo } from '@/data/website.config';
 import { CustomMDX } from '@/components/mdx';
 
@@ -20,74 +20,48 @@ function authorProcess(authorsStr: string, personalInfoName: string, equalContri
   return boldedAuthors.join(', ');
 }
 
-interface BibtexEntry {
-  entryKey: string;
-  entryTags: {
-    author?: string;
-    title?: string;
-    url?: string;
-    journal?: string;
-    booktitle?: string;
-    year?: string;
-    award?: string;
-    equalcontribution?: string;
-  };
+export function PublicationTitle({ paper }: { paper: Publication }) {
+  const title = paper.title?.replace(/{|}/g, '');
+
+  return paper.url ? (
+    <a href={paper.url} target='_blank' rel='noopener noreferrer' className='underline'>
+      {title}
+    </a>
+  ) : (
+    title
+  );
 }
 
-interface ParsedBibtex {
-  entryKey: string;
-  citationKey: string;
-  entryType: string;
-  entryTags: BibtexEntry['entryTags'];
-}
-
-interface PublicationsProps {
-  bibtex: string;
-}
-
-export default function Publications({ bibtex }: PublicationsProps) {
-  const parsed = bibtexParse.toJSON(bibtex) as ParsedBibtex[];
-
+export default function Publications() {
   return (
     <div className='flex flex-col gap-3'>
-      {parsed.some((item) => item.entryTags.equalcontribution) && (
+      {publications.some((paper) => paper.equalcontribution) && (
         <p className='text-sm font-light text-neutral-600 dark:text-neutral-300'>
           * Equal contribution
         </p>
       )}
       <ol className='flex flex-col gap-4'>
-        {parsed.map((item) => {
+        {publications.map((paper) => {
           const processedAuthors = authorProcess(
-            item.entryTags.author || '',
+            paper.author || '',
             personalInfo.name,
-            item.entryTags.equalcontribution
+            paper.equalcontribution
           );
           return (
-            <li key={item.entryTags.title} className=' list-decimal'>
+            <li key={paper.title} className=' list-decimal'>
               <h2 className='text-base font-normal dark:text-neutral-50'>
-                {item.entryTags.url ? (
-                  <a
-                    href={item.entryTags.url}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline'
-                  >
-                    {item.entryTags.title?.replace(/{|}/g, '')}
-                  </a>
-                ) : (
-                  item.entryTags.title?.replace(/{|}/g, '')
-                )}
+                <PublicationTitle paper={paper} />
               </h2>
 
               <div className=' font-light text-neutral-600 dark:text-neutral-300'>
                 {<CustomMDX source={processedAuthors} />}
 
                 <span className=' mr-2 italic font-normal'>
-                  {item.entryTags.journal?.replace(/{|}/g, '') ||
-                    item.entryTags.booktitle?.replace(/{|}/g, '')}
+                  {paper.journal?.replace(/{|}/g, '') ||
+                    paper.booktitle?.replace(/{|}/g, '')}
                 </span>
-                <span className='mr-2'>{item.entryTags.year}</span>
-                <span className='font-bold h-5'>{item.entryTags.award}</span>
+                <span className='mr-2'>{paper.year}</span>
+                <span className='font-bold h-5'>{paper.award}</span>
               </div>
             </li>
           );

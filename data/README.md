@@ -13,4 +13,4 @@ Update these files when you want to change site content:
 - `publications/Publications.bib`: publication list in BibTeX format
 - `assets/profile.jpg`: profile photo
 
-The CV is intentionally kept outside this directory at the repo root: `cv.pdf`.
+Edit the CV in [cv/cv.tex](../cv/cv.tex) and run `make cv` from the repository root to update `cv.pdf`.

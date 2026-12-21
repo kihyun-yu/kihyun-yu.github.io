@@ -1,0 +1,55 @@
+\ProvidesPackage{cvstyle}
+\RequirePackage[paperwidth=8.3in,paperheight=11.7in,
+  hmargin=1in,top=81.85bp,bottom=110bp]{geometry}
+\RequirePackage{times}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{xcolor}
+\definecolor{cvblue}{RGB}{30,30,150}
+\RequirePackage[colorlinks,urlcolor=cvblue]{hyperref}
+
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\AtBeginDocument{\frenchspacing\fontsize{10}{11}\selectfont}
+
+% Name, revision date, address, email, website.
+\newcommand{\cvheader}[5]{%
+  \vspace*{-31.4pt}%
+  {\small\hfill Last updated: #2\par}
+  \vspace{-3.1pt}
+  {\LARGE\scshape #1\par}
+  \vspace{26.7pt}
+  \begin{minipage}[t]{0.54\linewidth}
+    \textbf{Address}\\
+    #3
+  \end{minipage}\hfill
+  \begin{tabular}[t]{@{}ll@{}}
+    \textbf{Email}   & \texttt{#4}\\
+    \textbf{Website} & \url{#5}
+  \end{tabular}\par
+  \vspace{4pt}
+  \hrule
+  \vspace{6pt}
+}
+
+\newcommand{\cvsection}[1]{%
+  \par\Needspace{6\baselineskip}
+  \vspace{14.9pt}
+  {\large\scshape #1\par}
+  \nobreak\vspace{8.8pt}
+  \hrule
+  \nobreak\vspace{4pt}
+}
+
+\setlist{parsep=0pt,partopsep=0pt,leftmargin=3.6em,itemsep=3.8pt,topsep=0pt}
+\setlist[itemize,1]{label=\textbullet,before=\vspace{10pt}}
+\setlist[itemize,2]{label=-,leftmargin=2em,before=\vspace{3.8pt},itemsep=1.8pt}
+% Keep each publication together across page breaks.
+\setlist[enumerate]{label={[\arabic*]},before={\vspace{10pt}\interlinepenalty=10000}}
+
+\newcommand{\dates}[2]{\hfill\mbox{$#1\ -\ #2$}\ignorespaces}
+\newcommand{\ongoing}[1]{\hfill\mbox{$#1\ -$ present}}
+\newcommand{\institution}[2]{\item #1\hfill #2\ignorespaces}
+\newcommand{\school}[2]{\institution{\textsc{#1}}{#2}}
+\newcommand{\paperlink}[1]{Available at: \url{#1}}

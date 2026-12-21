@@ -16,6 +16,9 @@
 # production
 /build
 
+# LaTeX output
+/cv/build/
+
 # misc
 .DS_Store
 *.pem
